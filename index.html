@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111312">
+    <title>RuangNada — dengarkan dan berbagi musik</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23151715'/%3E%3Cpath d='M8 22V14m5 8V8m5 14v-5m5 5V6' stroke='%23cbf27a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" data-view="home" aria-label="RuangNada beranda">
+          <span class="brand-icon"><span></span><span></span><span></span><span></span></span>
+          <span>ruang<span class="brand-light">nada</span></span>
+        </a>
+        <div class="sidebar-label">MENU</div>
+        <nav class="primary-nav" aria-label="Menu utama">
+          <button class="nav-item active" data-view="home"><span class="nav-symbol">⌂</span>Beranda</button>
+          <button class="nav-item" data-view="explore"><span class="nav-symbol">⌕</span>Jelajahi</button>
+          <button class="nav-item" data-view="library"><span class="nav-symbol">▤</span>Koleksi saya</button>
+          <button class="nav-item" data-view="community"><span class="nav-symbol">♧</span>Komunitas</button>
+        </nav>
+        <div class="sidebar-label collection-label">RUANG SAYA</div>
+        <nav class="primary-nav">
+          <button class="nav-item" data-view="trash"><span class="nav-symbol">▱</span>Sampah <span class="nav-count" id="trash-count">0</span></button>
+          <button class="nav-item" data-view="settings"><span class="nav-symbol">⚙</span>Pengaturan</button>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <div class="side-promo">
+          <div class="promo-orbit">♫</div>
+          <strong>Musikmu, ceritamu.</strong>
+          <p>Bagikan lagu yang selalu ingin kamu putar.</p>
+          <button class="button button-lime button-small" data-action="post-track">＋ Unggah lagu</button>
+        </div>
+        <button class="admin-link" data-action="admin-login"><span>♢</span> Admin demo</button>
+        <div class="sidebar-foot">DIBUAT UNTUK PECINTA MUSIK <span>© 2025</span></div>
+      </aside>
+
+      <main class="main-area" id="main-area">
+        <header class="topbar">
+          <div class="breadcrumb"><span>RuangNada</span><span class="breadcrumb-slash">/</span><strong id="crumb-title">Beranda</strong></div>
+          <div class="top-actions">
+            <label class="search-box">
+              <span>⌕</span>
+              <input id="search-input" type="search" placeholder="Cari lagu atau kreator..." aria-label="Cari lagu atau kreator">
+              <kbd>⌘ K</kbd>
+            </label>
+            <button class="icon-button mobile-search" data-action="focus-search" aria-label="Cari">⌕</button>
+            <div id="account-area"></div>
+          </div>
+        </header>
+        <nav class="mobile-nav" aria-label="Navigasi mobile">
+          <button class="nav-item active" data-view="home">Beranda</button>
+          <button class="nav-item" data-view="explore">Jelajahi</button>
+          <button class="nav-item" data-view="library">Koleksi</button>
+          <button class="nav-item" data-view="community">Komunitas</button>
+          <button class="nav-item" data-view="trash">Sampah</button>
+          <button class="nav-item" data-view="settings">⚙</button>
+          <button class="nav-item" data-action="post-track">＋ Unggah</button>
+          <button class="nav-item" data-action="admin-login">Admin demo</button>
+        </nav>
+        <div id="admin-banner" class="admin-banner hidden"><span class="verified">✓</span> Kamu masuk sebagai admin <span>— ruang kontrol publik</span></div>
+        <section id="content" class="content"></section>
+      </main>
+
+      <footer class="player-bar" aria-label="Pemutar musik">
+        <div class="now-playing">
+          <div class="now-cover" id="player-cover"><span>♫</span></div>
+          <div class="now-copy"><strong id="player-title">Pilih lagu untuk diputar</strong><span id="player-artist">Musik menunggumu</span></div>
+          <button class="player-utility" data-action="like-current" aria-label="Simpan lagu">♡</button>
+        </div>
+        <div class="player-center">
+          <div class="player-controls">
+            <button class="player-control secondary" data-action="shuffle" aria-label="Acak">⤨</button>
+            <button class="player-control" data-action="previous" aria-label="Lagu sebelumnya">◀|</button>
+            <button class="play-button" data-action="toggle-play" aria-label="Putar">▶</button>
+            <button class="player-control" data-action="next" aria-label="Lagu berikutnya">|▶</button>
+            <button class="player-control secondary" data-action="repeat" aria-label="Ulangi">↻</button>
+          </div>
+          <div class="timeline">
+            <span id="current-time">0:00</span>
+            <input id="seek-bar" type="range" min="0" max="100" value="0" aria-label="Posisi lagu">
+            <span id="duration">0:00</span>
+          </div>
+        </div>
+        <div class="player-volume">
+          <span>◖</span>
+          <input id="volume-bar" type="range" min="0" max="1" step="0.01" value="0.75" aria-label="Volume">
+          <button class="player-control queue-button" data-action="show-queue" aria-label="Daftar putar">☷</button>
+        </div>
+        <audio id="audio-player" preload="metadata"></audio>
+      </footer>
+    </div>
+    <div id="modal-root"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
